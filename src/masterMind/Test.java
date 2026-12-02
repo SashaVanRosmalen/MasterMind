@@ -29,6 +29,10 @@ public class Test {
 		
 		boolean hasWon = masterMindFunctions.winCheck();
 		
+		if(hasWon == true) {
+			secretCodeFields = masterMindFunctions.randomCodeGenerator();
+		}
+		
 		}
 		
 		sc.close();

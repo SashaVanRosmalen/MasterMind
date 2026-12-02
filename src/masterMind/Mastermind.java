@@ -43,7 +43,8 @@ public class Mastermind {
  
 			// secret code is made
 			MasterMindFunctions masterMindFunctions = new MasterMindFunctions();
-			String[] secretCodeFields = masterMindFunctions.randomCodeGenerator(4);
+			int totalNum = masterMindFunctions.codeLengthGenerator();
+			String[] secretCodeFields = masterMindFunctions.randomCodeGenerator();
 
 			
  

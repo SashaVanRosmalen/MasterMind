@@ -13,16 +13,22 @@ public class MasterMindFunctions {
 	public int codeLength = 0;
 	private Scanner sc = new Scanner(System.in);
 
+	 /*the input is based on how many secretCodeHoles they want
+	 * this function checks if the input is correct.
+	 * either the number is negative, to big or not even a number
+	 * if either of those are the case, we ask to give input again
+	 * */
 	public int codeLengthGenerator() {
 		boolean isValid = false;
 		double initialInput = 0;
 		int totalNum = 0;
 		while (false == isValid) {
- 
+
 			try {
- 
+				System.out.print("Please choose a number for the code length: ");
+
 				initialInput = sc.nextDouble();
- 
+
 				if (initialInput > Integer.MAX_VALUE) {
 					System.out.println("Enter a number smaller than " + Integer.MAX_VALUE);
 				} else if ((int) initialInput <= 0) {
@@ -41,7 +47,12 @@ public class MasterMindFunctions {
 		return totalNum;
 
 	}
+	
 
+	/**
+	 * In this method we generate a random code of the length that was defined in
+	 * the codeLengthGenerator.
+	 */
 	public String[] randomCodeGenerator() {
 		Random random = new Random();
 
@@ -53,6 +64,7 @@ public class MasterMindFunctions {
 
 		return secretCodeFields;
 	}
+	
 
 	public String[] userInputCheck() {
 		final String RESET = "\u001B[0m";
@@ -77,7 +89,9 @@ public class MasterMindFunctions {
 		}
 		return codeBreakerHoles;
 	}
+	
 
+	/** In this method we compare the user input with the current secret code. */
 	public String[] holesCheck() {
 		final String RESET = "\u001B[0m";
 		final String WHITE = "\u001B[37m";
@@ -108,7 +122,7 @@ public class MasterMindFunctions {
 				System.out.println(winCondition);
 			}
 		}
-
+		
 //		Hole output
 		System.out.println("\n=========================");
 		System.out.print("|");
@@ -124,14 +138,14 @@ public class MasterMindFunctions {
 
 		return codeMakerHoles;
 	}
-	
+
 	public boolean winCheck() {
 		boolean hasWon = false;
-		
-		if(winCondition == codeLength) {
+
+		if (winCondition == codeLength) {
 			System.out.println("You won");
 		}
-		
+
 		return hasWon;
 	}
 
